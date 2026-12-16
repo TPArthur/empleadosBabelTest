@@ -140,17 +140,3 @@ Archivo: `logs/empleados.log` (rotación a 10 MB, 14 días, tope de 200 MB). Cad
     src/test/java       EmpleadoControllerTest (14 pruebas)
     Dockerfile
     .github/workflows/ci-cd.yml
-
-## Pipeline CI/CD (GitHub Actions)
-
-1. **build-test:** en cada push y pull request, `mvn verify` con Java 17 y caché de Maven.
-2. **docker:** solo en `main`, construye la imagen, la escanea con Trivy (solo reporte al inicio) y la publica en GHCR.
-3. **deploy:** plantilla comentada, con entorno que exige aprobación.
-
-## Antes de usarlo en producción
-
-- H2 en memoria pierde los datos al reiniciar: cambia a Oracle, DB2, PostgreSQL o MySQL y usa migraciones con Flyway o Liquibase (`ddl-auto=validate`).
-- Las claves de demostración están en memoria: usa un gestor de secretos, y para un API real, OAuth2 / JWT con un proveedor de identidad en lugar de Basic.
-- Sirve la API solo por HTTPS.
-- Protege `/swagger-ui` y los endpoints de Actuator que expongas fuera de tu red.
-- Los headers pueden contener datos personales: revisa qué registras en producción.
